@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 const NAV = [
   { label: "What We Do", to: "/" },
@@ -11,6 +13,7 @@ const NAV = [
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggle } = useTheme();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -46,13 +49,23 @@ export function Nav() {
           ))}
         </nav>
 
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-[13px] font-medium px-4 py-2 border border-border hover:border-primary hover:text-primary transition-colors rounded-sm"
-        >
-          Start a Conversation
-          <span aria-hidden>→</span>
-        </Link>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="inline-flex items-center justify-center w-9 h-9 border border-border hover:border-primary hover:text-primary transition-colors rounded-sm"
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-[13px] font-medium px-4 py-2 border border-border hover:border-primary hover:text-primary transition-colors rounded-sm"
+          >
+            Start a Conversation
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
       </div>
     </header>
   );
