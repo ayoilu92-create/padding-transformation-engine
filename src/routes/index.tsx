@@ -187,8 +187,8 @@ function LandingPage() {
       {/* PRACTICE */}
       <section id="practice" className="relative border-t border-border bg-card/40">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10 py-24 lg:py-32">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div className="max-w-2xl">
+          <div className="grid lg:grid-cols-12 gap-10 mb-16 lg:items-end">
+            <div className="lg:col-span-7">
               <p className="text-eyebrow">§ 02 — Practice</p>
               <h2 className="text-display mt-4 text-4xl lg:text-6xl font-medium">
                 Five practices.
@@ -196,12 +196,21 @@ function LandingPage() {
                 <span className="text-muted-foreground">One transformation thesis.</span>
               </h2>
             </div>
-            <a
-              href="#"
-              className="text-sm text-foreground/80 hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary"
-            >
-              View all practice briefings →
-            </a>
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <p className="text-base lg:text-lg text-foreground/80 leading-relaxed">
+                Padding operates as a single, integrated practice — strategy, engineering,
+                applied AI, operations, and venture building under one roof. We diagnose
+                the business, architect the platform, build the product, and stay on to
+                run it. Each discipline below is a doorway into the same transformation
+                engagement, not a standalone service line.
+              </p>
+              <a
+                href="#"
+                className="text-sm text-foreground/80 hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary self-start"
+              >
+                View all practice briefings →
+              </a>
+            </div>
           </div>
 
           <div className="border-t border-border">
