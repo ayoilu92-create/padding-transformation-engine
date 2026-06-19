@@ -95,8 +95,8 @@ function LandingPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
 
-      {/* HERO */}
-      <section className="relative min-h-[100svh] flex flex-col">
+      {/* HERO — split: bold statement left, plain-English explainer right */}
+      <section className="relative">
         <div className="absolute inset-0">
           <img
             src={heroLagos}
@@ -106,58 +106,102 @@ function LandingPage() {
             className="h-full w-full object-cover"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/55 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/75 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-background/70" />
         </div>
 
-        <div className="relative flex-1 mx-auto max-w-[1400px] w-full px-6 lg:px-10 pt-40 pb-20 flex flex-col justify-between">
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-3 text-eyebrow">
-              <span className="inline-block w-6 h-px bg-primary" />
-              <span>Padding Technologies — est. Lagos, 2026</span>
+        <div className="relative mx-auto max-w-[1400px] w-full px-6 lg:px-10 pt-36 lg:pt-44 pb-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* LEFT — the statement */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-3 text-eyebrow">
+                <span className="inline-block w-6 h-px bg-primary" />
+                <span>Padding Technologies — Lagos, est. 2026</span>
+              </div>
+
+              <h1 className="text-display mt-6 text-[44px] sm:text-[64px] lg:text-[96px] font-medium leading-[0.95] tracking-tight">
+                We rebuild
+                <br />
+                African business,
+                <br />
+                <span className="text-primary italic font-light">end&nbsp;to&nbsp;end.</span>
+              </h1>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-primary text-primary-foreground text-sm font-medium rounded-sm hover:bg-primary/90 transition-all hover:translate-x-0.5"
+                >
+                  Request a Briefing
+                  <span aria-hidden>→</span>
+                </a>
+                <a
+                  href="#what-we-do"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 border border-border text-sm font-medium rounded-sm hover:border-foreground transition-colors"
+                >
+                  See what we do
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-display mt-8 text-[44px] sm:text-[64px] lg:text-[88px] font-medium leading-[0.98]">
-              The transformation firm
-              <br />
-              <span className="text-primary italic font-light">for ambitious</span>{" "}
-              African businesses.
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-base lg:text-lg text-foreground/75 leading-relaxed">
-              Management consulting rigour. Platform engineering depth. Venture-building
-              capability. One firm — building The Accenture for Africa.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-primary text-primary-foreground text-sm font-medium rounded-sm hover:bg-primary/90 transition-all hover:translate-x-0.5"
-              >
-                Start a Conversation
-                <span aria-hidden>→</span>
-              </a>
-              <a
-                href="#practice"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-border text-sm font-medium rounded-sm hover:border-foreground transition-colors"
-              >
-                Explore Our Practice
-              </a>
+            {/* RIGHT — what we actually do, in plain English */}
+            <div className="lg:col-span-5 lg:pt-6">
+              <span className="inline-block w-10 h-px bg-primary mb-5" />
+              <p className="text-display text-2xl lg:text-3xl font-medium leading-tight">
+                A digital management consulting firm — built for Africa.
+              </p>
+              <p className="mt-5 text-base lg:text-lg text-foreground/80 leading-relaxed">
+                We help ambitious companies move from strategy to working software.
+                Management consulting, platform engineering, applied AI and
+                venture-building — under one roof, on one team, in one engagement.
+              </p>
+              <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
+                {[
+                  ["Headquarters", "Ologolo, Lekki — Lagos"],
+                  ["Stage", "Foundation Phase, 2026"],
+                  ["Practices", "5 — Consulting to Ventures"],
+                  ["Flagship", "Point2 / Atlas — Mobility"],
+                ].map(([k, v]) => (
+                  <div key={k} className="border-t border-border/60 pt-3">
+                    <p className="text-eyebrow">{k}</p>
+                    <p className="mt-1.5 text-sm text-foreground/90">{v}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+        </div>
 
-          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 max-w-4xl">
-            {[
-              ["Headquarters", "Ologolo, Lekki — Lagos"],
-              ["Stage", "Foundation Phase, 2026"],
-              ["Practice areas", "5 — Consulting to Ventures"],
-              ["Flagship venture", "Point2 / Atlas — Mobility"],
-            ].map(([k, v]) => (
-              <div key={k} className="border-t border-border/60 pt-4">
-                <p className="text-eyebrow">{k}</p>
-                <p className="mt-2 text-sm text-foreground/90">{v}</p>
-              </div>
-            ))}
+        {/* WHAT WE DO — scannable row, immediately below the fold */}
+        <div id="what-we-do" className="relative border-t border-border bg-background/80 backdrop-blur-sm">
+          <div className="mx-auto max-w-[1400px] px-6 lg:px-10 py-10 lg:py-14">
+            <div className="flex items-end justify-between mb-8 gap-6">
+              <p className="text-eyebrow">What we do — at a glance</p>
+              <a href="#practice" className="hidden sm:inline text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-primary">
+                Full practice →
+              </a>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+              {[
+                ["Consult", "Diagnose the business. Design the operating model."],
+                ["Build", "Engineer the platforms, products and integrations."],
+                ["Automate", "Apply AI and data where it compounds value."],
+                ["Operate", "Run it with you — fractional leadership and governance."],
+              ].map(([k, v], i) => (
+                <a
+                  href="#practice"
+                  key={k}
+                  className="group bg-background p-6 lg:p-7 hover:bg-card/60 transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] text-primary">0{i + 1}</span>
+                    <span className="text-muted-foreground group-hover:text-primary transition-colors" aria-hidden>→</span>
+                  </div>
+                  <p className="text-display mt-4 text-xl lg:text-2xl font-medium">{k}</p>
+                  <p className="mt-2 text-sm text-foreground/70 leading-snug">{v}</p>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
