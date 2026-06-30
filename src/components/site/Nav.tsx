@@ -4,8 +4,9 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV = [
-  { label: "What We Do", to: "/what-we-do" },
-  { label: "Our Portfolio", to: "/" },
+  { label: "About", to: "/" },
+  { label: "Services", to: "/what-we-do" },
+  { label: "Portfolio", to: "/" },
   { label: "Impact", to: "/" },
   { label: "Perspectives", to: "/" },
   { label: "Build With Us", to: "/" },
