@@ -154,7 +154,7 @@ function LandingPage() {
       </section>
 
       {/* ABOUT — split layout */}
-      <section className="border-t border-border">
+      <section id="about" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-16 py-28 lg:py-44 grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-3">
             <p className="text-eyebrow">About</p>
@@ -180,7 +180,7 @@ function LandingPage() {
       </section>
 
       {/* SERVICES — editorial rows */}
-      <section className="border-t border-border">
+      <section id="services" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-16 py-24 lg:py-32">
           <div className="grid lg:grid-cols-12 gap-12 mb-20 lg:mb-28">
             <div className="lg:col-span-3">
@@ -223,7 +223,7 @@ function LandingPage() {
       </section>
 
       {/* PORTFOLIO */}
-      <section id="work" className="border-t border-border">
+      <section id="work" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-16 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 lg:mb-20">
             <div>
@@ -264,8 +264,64 @@ function LandingPage() {
         </div>
       </section>
 
+      {/* IMPACT */}
+      <section id="impact" className="scroll-mt-24 border-t border-border">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 lg:px-16 lg:py-32">
+          <div className="mb-16 grid gap-8 lg:mb-20 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-3">
+              <p className="text-eyebrow">Impact</p>
+            </div>
+            <div className="max-w-3xl lg:col-span-9">
+              <h2 className="text-display text-4xl font-medium leading-[1.05] tracking-[-0.02em] lg:text-[56px]">
+                Progress you can see.
+                <br />
+                <span className="text-muted-foreground">Value that lasts.</span>
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-[1.7] text-foreground/70 lg:text-lg">
+                We shape each engagement around the change it needs to create, connecting
+                strategy, product, and operations so progress can be measured where it matters.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-8 border-t border-border pt-8 md:grid-cols-3 md:gap-10">
+            <article>
+              <p className="font-mono text-xs text-muted-foreground">01 / PERFORMANCE</p>
+              <h3 className="text-display mt-5 text-2xl font-medium">Stronger businesses</h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/65">
+                Turn strategic priorities into clearer decisions, resilient operations, and
+                sustainable growth.
+              </p>
+            </article>
+            <article>
+              <p className="font-mono text-xs text-muted-foreground">02 / EXPERIENCE</p>
+              <h3 className="text-display mt-5 text-2xl font-medium">Better digital services</h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/65">
+                Make complex customer and employee journeys simpler through useful, dependable
+                products.
+              </p>
+            </article>
+            <article>
+              <p className="font-mono text-xs text-muted-foreground">03 / OPPORTUNITY</p>
+              <h3 className="text-display mt-5 text-2xl font-medium">New market value</h3>
+              <p className="mt-3 text-sm leading-relaxed text-foreground/65">
+                Develop platforms and ventures grounded in local insight and designed to grow
+                across markets.
+              </p>
+            </article>
+          </div>
+
+          <a
+            href="#contact"
+            className="mt-12 inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm font-medium transition-all hover:gap-3"
+          >
+            Talk about the impact you want to make <span aria-hidden>→</span>
+          </a>
+        </div>
+      </section>
+
       {/* PERSPECTIVES */}
-      <section className="border-t border-border">
+      <section id="perspectives" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-16 py-24 lg:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 lg:mb-20">
             <div>
@@ -308,7 +364,7 @@ function LandingPage() {
       </section>
 
       {/* CTA — bold contrast block */}
-      <section id="contact" className="bg-foreground text-background">
+      <section id="contact" className="scroll-mt-24 bg-foreground text-background">
         <div className="mx-auto max-w-[1400px] px-6 lg:px-16 py-28 lg:py-44">
           <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-background/60">
             Ready to transform
